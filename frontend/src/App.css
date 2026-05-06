@@ -1,0 +1,91 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #dbeafe, #f0f9ff);
+}
+
+/* Main container */
+.container {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+/* Title */
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #1e3a8a;
+  margin-bottom: 30px;
+}
+
+/* Upload box */
+.upload-box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  display: inline-block;
+}
+
+/* File input */
+input[type="file"] {
+  margin-bottom: 20px;
+}
+
+/* Button */
+button {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+/* Hover effect */
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Result card */
+.result-box {
+  margin-top: 30px;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  display: inline-block;
+  width: 300px;
+}
+
+/* Score */
+.score {
+  font-size: 22px;
+  font-weight: bold;
+  color: #16a34a;
+}
+
+/* Skills list */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #e0f2fe;
+  margin: 5px;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .upload-box,
+  .result-box {
+    width: 90%;
+  }
+}
