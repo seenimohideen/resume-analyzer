@@ -17,18 +17,17 @@ function App() {
 
     try {
       const res = await axios.post(
-        "http://127.0.0.1:5000/analyze",
+        "https://resume-analyzer-1-xs6i.onrender.com/analyze",
         formData
       );
 
-      setResult(res.data); // show result → hide upload
+      setResult(res.data);
     } catch (error) {
       console.error(error);
       alert("Error uploading file");
     }
   };
 
-  //  Back button function
   const handleBack = () => {
     setResult(null);
     setFile(null);
@@ -36,38 +35,70 @@ function App() {
 
   return (
     <div className="container">
-      <h2 className="title">Resume Analyzer</h2>
 
-      {/* SHOW UPLOAD ONLY WHEN NO RESULT */}
-      {!result && (
-        <div className="upload-box">
-          <input
-            type="file"
-            onChange={(e) => setFile(e.target.files[0])}
-          />
-          <br />
-          <button onClick={handleUpload}>Analyze Resume</button>
-        </div>
-      )}
+      <div className="main-card">
 
-      {/* SHOW RESULT ONLY AFTER ANALYSIS */}
-      {result && (
-        <div className="result-box">
-          <div className="score">ATS Score: {result.score}%</div>
+        <h1 className="title">AI Resume Analyzer</h1>
 
-          <h4>Skills Found</h4>
-          <ul>
-            {result.skills.map((skill, index) => (
-              <li key={index}>{skill}</li>
-            ))}
-          </ul>
+        <p className="subtitle">
+          Upload your resume and get ATS score analysis with detected skills instantly.
+        </p>
 
-          {/* Back Button */}
-          <button onClick={handleBack} style={{ marginTop: "15px" }}>
-            Back
-          </button>
-        </div>
-      )}
+        {!result && (
+          <div className="upload-box">
+
+            <div className="upload-icon">📄</div>
+
+            <input style={{border:"none",color:"violet"}}
+              type="file"
+              onChange={(e) => setFile(e.target.files[0])}
+            />
+
+            {file && (
+              <div className="file-name">
+                Selected: {file.name}
+              </div>
+            )}
+
+            <button className="analyze-btn" onClick={handleUpload}>
+              Analyze Resume
+            </button>
+
+          </div>
+        )}
+
+        {result && (
+          <div className="result-box">
+
+            <div
+              className="score-circle"
+              style={{ "--score": result.score }}
+            >
+              <div className="score-text">
+                <h2>{result.score}%</h2>
+                <span>ATS SCORE</span>
+              </div>
+            </div>
+
+            <h3 className="skills-title">Detected Skills</h3>
+
+            <div className="skills-grid">
+              {result.skills.map((skill, index) => (
+                <div className="skill-chip" key={index}>
+                  {skill}
+                </div>
+              ))}
+            </div>
+
+            <button className="back-btn" onClick={handleBack}>
+              Analyze Another Resume
+            </button>
+
+          </div>
+        )}
+
+      </div>
+
     </div>
   );
 }
