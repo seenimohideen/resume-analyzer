@@ -3,14 +3,19 @@ import axios from "axios";
 import "./App.css";
 
 function App() {
+
   const [file, setFile] = useState(null);
   const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false); // ✅ NEW
 
   const handleUpload = async () => {
+
     if (!file) {
       alert("Please select a resume file");
       return;
     }
+
+    setLoading(true); // ✅ START LOADING
 
     const formData = new FormData();
     formData.append("resume", file);
@@ -22,10 +27,13 @@ function App() {
       );
 
       setResult(res.data);
+
     } catch (error) {
       console.error(error);
       alert("Error uploading file");
     }
+
+    setLoading(false); // ✅ STOP LOADING
   };
 
   const handleBack = () => {
@@ -44,12 +52,21 @@ function App() {
           Upload your resume and get ATS score analysis with detected skills instantly.
         </p>
 
-        {!result && (
+        {/* LOADING UI */}
+        {loading && (
+          <div className="loader-box">
+            <div className="spinner"></div>
+            <p>Analyzing your resume...</p>
+          </div>
+        )}
+
+        {/* UPLOAD SECTION */}
+        {!result && !loading && (
           <div className="upload-box">
 
             <div className="upload-icon">📄</div>
 
-            <input style={{border:"none",color:"violet"}}
+            <input
               type="file"
               onChange={(e) => setFile(e.target.files[0])}
             />
@@ -60,13 +77,18 @@ function App() {
               </div>
             )}
 
-            <button className="analyze-btn" onClick={handleUpload}>
-              Analyze Resume
+            <button
+              className="analyze-btn"
+              onClick={handleUpload}
+              disabled={loading}
+            >
+              {loading ? "Analyzing..." : "Analyze Resume"}
             </button>
 
           </div>
         )}
 
+        {/* RESULT */}
         {result && (
           <div className="result-box">
 
